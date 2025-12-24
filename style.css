@@ -1,0 +1,308 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #0f0f14;
+  color: #e5e5e5;
+}
+
+/* HERO */
+.hero {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4fd1c5;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  color: #9ca3af;
+  margin-top: 10px;
+}
+
+/* BOTÕES */
+.buttons {
+  margin-top: 30px;
+}
+
+.buttons a {
+  margin: 0 8px;
+  padding: 10px 20px;
+  border: 1px solid #4fd1c5;
+  color: #4fd1c5;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.buttons a:hover {
+  background: #4fd1c5;
+  color: #0f0f14;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* SECTIONS */
+.section {
+  padding: 80px 12%;
+}
+
+.section-about {
+  margin-top: -40px; /* sobe a seção "Sobre mim" */
+}
+
+.section h2 {
+  margin-bottom: 20px;
+}
+
+/* SOFT SKILLS */
+.softskills span {
+  display: inline-block;
+  background: #16161d;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.softskills span:hover {
+  background-color: #2c2c34;
+  transform: scale(1.05);
+}
+
+/* TECHS */
+.techs span {
+  display: inline-block;
+  background: #16161d;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.techs span:hover {
+  background-color: #2c2c34;
+  transform: scale(1.05);
+}
+
+/* PROJETOS */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #16161d;
+  padding: 20px;
+  border-radius: 8px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #4fd1c5;
+  text-decoration: none;
+}
+
+/* ANIMAÇÕES */
+.hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay automático nos cards */
+.card.show:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.card.show:nth-child(2) {
+  transition-delay: 0.2s;
+}
+.card.show:nth-child(3) {
+  transition-delay: 0.3s;
+}
+.card.show:nth-child(4) {
+  transition-delay: 0.4s;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 0.95rem;
+    padding: 0 10px;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .buttons a {
+    width: 220px;
+    text-align: center;
+  }
+
+  .section {
+    padding: 60px 8%;
+  }
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .profile-pic {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #111;
+  color: #ccc;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer a {
+  color: #4da6ff;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* CONTATO */
+.section a {
+  color: #4da6ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.section a:hover {
+  color: #1e90ff;
+  text-decoration: underline;
+}
+
+/* SPLASH SCREEN */
+#splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0f0f14;
+  color: #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+#splash-screen h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+#splash-screen p {
+  font-size: 1.2rem;
+  color: #9ca3af;
+}
+
+/* Animação de pulso */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* Texto pulsante com gradiente e brilho */
+#splash-screen p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #4fd1c5, #ffffff, #4fd1c5);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientPulse 2s linear infinite, pulse 1.2s infinite;
+  text-shadow: 0 0 10px rgba(79, 209, 197, 0.5);
+}
+
+/* Pulsar básico */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* Movimento do gradiente */
+@keyframes gradientPulse {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
